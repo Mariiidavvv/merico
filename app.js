@@ -325,46 +325,51 @@
   document.querySelectorAll(".js-lead-form").forEach(handleLeadSubmit);
 
   const quizForm = document.getElementById("quiz-form");
-  let quizStep = 1;
+  if (quizForm) {
+    let quizStep = 1;
 
-  function showQuizStep(step) {
-    quizStep = step;
-    for (let i = 1; i <= 4; i += 1) {
-      document.getElementById("quiz-step-" + i).classList.toggle("hidden", i !== step);
+    function showQuizStep(step) {
+      quizStep = step;
+      for (let i = 1; i <= 4; i += 1) {
+        document.getElementById("quiz-step-" + i).classList.toggle("hidden", i !== step);
+      }
+      document.getElementById("quiz-progress").style.width = String(step * 25) + "%";
+      document.getElementById("quiz-step-label").textContent = String(step);
     }
-    document.getElementById("quiz-progress").style.width = String(step * 25) + "%";
-    document.getElementById("quiz-step-label").textContent = String(step);
+
+    quizForm.querySelectorAll("[data-quiz-next]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (quizStep === 1 && !quizForm.cleaningType.value) {
+          return;
+        }
+        if (quizStep === 2 && !quizForm.area.value) {
+          return;
+        }
+        showQuizStep(quizStep + 1);
+      });
+    });
+
+    quizForm.querySelectorAll("[data-quiz-prev]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showQuizStep(quizStep - 1);
+      });
+    });
+
+    handleLeadSubmit(quizForm);
   }
-
-  quizForm.querySelectorAll("[data-quiz-next]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (quizStep === 1 && !quizForm.cleaningType.value) {
-        return;
-      }
-      if (quizStep === 2 && !quizForm.area.value) {
-        return;
-      }
-      showQuizStep(quizStep + 1);
-    });
-  });
-
-  quizForm.querySelectorAll("[data-quiz-prev]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      showQuizStep(quizStep - 1);
-    });
-  });
-
-  handleLeadSubmit(quizForm);
 
   const cookieBanner = document.getElementById("cookie-banner");
+  const cookieAccept = document.getElementById("cookie-accept");
   const cookieKey = "merico_cookies_accepted";
-  if (localStorage.getItem(cookieKey) !== "1") {
-    cookieBanner.classList.remove("hidden");
+  if (cookieBanner && cookieAccept) {
+    if (localStorage.getItem(cookieKey) !== "1") {
+      cookieBanner.classList.remove("hidden");
+    }
+    cookieAccept.addEventListener("click", function () {
+      localStorage.setItem(cookieKey, "1");
+      cookieBanner.classList.add("hidden");
+    });
   }
-  document.getElementById("cookie-accept").addEventListener("click", function () {
-    localStorage.setItem(cookieKey, "1");
-    cookieBanner.classList.add("hidden");
-  });
 
   document.querySelectorAll(".lux-card-more").forEach(function (toggle) {
     const details = document.getElementById(toggle.getAttribute("aria-controls"));
