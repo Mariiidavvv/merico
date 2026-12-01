@@ -660,6 +660,73 @@ form[data-source="Заказ тарифа"]:has([data-success]:not(.hidden)) .ta
   gap: 0.75rem;
 }
 
+.article-home-bar {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(30, 51, 42, 0.1);
+  display: flex;
+  justify-content: stretch;
+}
+
+.article-home-bar .article-home-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 3rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+@media (min-width: 640px) {
+  .article-home-bar {
+    justify-content: flex-start;
+  }
+
+  .article-home-bar .article-home-btn {
+    width: auto;
+    min-width: 16rem;
+  }
+}
+
+.article-home-section {
+  padding: 0 1rem 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .article-home-section {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .article-home-section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.article-home-section .article-home-panel {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem 1.35rem;
+  background: #fff;
+  border: 1px solid rgba(30, 51, 42, 0.1);
+}
+
+@media (min-width: 640px) {
+  .article-home-section .article-home-panel {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.article-home-section .article-home-bar {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .float-call {
   position: fixed;
   bottom: 24px;
